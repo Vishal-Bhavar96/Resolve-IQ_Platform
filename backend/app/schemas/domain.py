@@ -1,6 +1,6 @@
 import datetime
 from typing import Optional, List, Any, Dict
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 
 # Auth Schemas
 class Token(BaseModel):
@@ -31,8 +31,7 @@ class UserResponse(BaseModel):
     is_active: bool
     created_at: datetime.datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 # Incident Schemas
 class IncidentCreate(BaseModel):
@@ -77,8 +76,7 @@ class AttachmentResponse(BaseModel):
     masked_content: Optional[str] = None
     created_at: datetime.datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class TimelineResponse(BaseModel):
     id: int
@@ -108,8 +106,7 @@ class IncidentAnalysisResponse(BaseModel):
     developer_notes: Optional[str] = None
     created_at: datetime.datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class FixDecisionRequest(BaseModel):
     approved: bool # True = Accept, False = Reject
@@ -159,5 +156,4 @@ class IncidentDetailResponse(BaseModel):
     attachments: List[AttachmentResponse] = []
     analysis: Optional[IncidentAnalysisResponse] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

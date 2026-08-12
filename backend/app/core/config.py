@@ -1,5 +1,5 @@
 import os
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "ResolveIQ Platform"
@@ -15,8 +15,7 @@ class Settings(BaseSettings):
     # File Uploads
     UPLOAD_DIR: str = os.path.join(os.getcwd(), "uploads")
 
-    class Config:
-        case_sensitive = True
+    model_config = SettingsConfigDict(case_sensitive=True)
 
 settings = Settings()
 

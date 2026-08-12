@@ -5,8 +5,16 @@ class RecentChangeAnalyzer:
     """Analyzes recent commits and deployments correlated with incident timestamp."""
 
     @classmethod
-    def analyze_recent_changes(cls, service_name: str, incident_time: datetime, recent_commits: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def analyze_recent_changes(cls, service_name: str, incident_time: Any, recent_commits: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Correlates commits within 1 hour prior to incident start time."""
+        if isinstance(incident_time, str):
+            try:
+                incident_time = datetime.fromisoformat(incident_time)
+            except Exception:
+                incident_time = datetime.utcnow()
+        elif not isinstance(incident_time, datetime):
+            incident_time = datetime.utcnow()
+
         correlated_commits = []
 
         for commit in recent_commits:

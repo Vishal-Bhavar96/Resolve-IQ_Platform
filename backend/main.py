@@ -15,10 +15,18 @@ from app.api.knowledge_base import router as kb_router
 from app.api.audit import router as audit_router
 from app.api.projects import router as projects_router
 
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    seed_database()
+    yield
+
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="ResolveIQ – Intelligent Software Incident Detection, Root-Cause Analysis & Resolution Platform"
+    description="ResolveIQ – Intelligent Software Incident Detection, Root-Cause Analysis & Resolution Platform",
+    lifespan=lifespan
 )
 
 # CORS configuration for React frontend
@@ -41,10 +49,6 @@ app.include_router(analytics_router, prefix=f"{settings.API_V1_STR}/analytics", 
 app.include_router(kb_router, prefix=f"{settings.API_V1_STR}/knowledge-base", tags=["Knowledge Base"])
 app.include_router(audit_router, prefix=f"{settings.API_V1_STR}/audit-logs", tags=["Audit Logs"])
 app.include_router(projects_router, prefix=f"{settings.API_V1_STR}", tags=["Projects & Users"])
-
-@app.on_event("startup")
-def on_startup():
-    seed_database()
 
 @app.get("/")
 def root():

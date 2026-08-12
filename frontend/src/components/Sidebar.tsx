@@ -1,7 +1,8 @@
 import React from 'react';
 import {
   LayoutDashboard, AlertOctagon, PlusCircle, CheckSquare,
-  FileCode, Database, Activity, ShieldAlert, BookOpen, Settings, Users
+  FileCode, Database, Activity, ShieldAlert, BookOpen, Settings, Users,
+  Layers, Cpu
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -18,39 +19,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenReportModal
 }) => {
   const getNavItems = () => {
-    switch (currentRole) {
-      case 'CLIENT':
-        return [
-          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-          { id: 'incidents', label: 'My Incidents', icon: AlertOctagon },
-          { id: 'kb', label: 'Knowledge Base', icon: BookOpen }
-        ];
-      case 'DEVELOPER':
-        return [
-          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-          { id: 'incidents', label: 'Assigned Incidents', icon: AlertOctagon },
-          { id: 'testing', label: 'Test Engine', icon: FileCode },
-          { id: 'kb', label: 'Knowledge Base', icon: BookOpen },
-          { id: 'analytics', label: 'Analytics', icon: Activity }
-        ];
-      case 'QA_ENGINEER':
-        return [
-          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-          { id: 'incidents', label: 'Testing Queue', icon: CheckSquare },
-          { id: 'testing', label: 'Test Suites', icon: FileCode },
-          { id: 'kb', label: 'Knowledge Base', icon: BookOpen }
-        ];
-      case 'ADMIN':
-      case 'SYSTEM_ADMIN':
-      default:
-        return [
-          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-          { id: 'incidents', label: 'All Incidents', icon: AlertOctagon },
-          { id: 'kb', label: 'Knowledge Base', icon: BookOpen },
-          { id: 'analytics', label: 'Analytics & SLA', icon: Activity },
-          { id: 'audit', label: 'Audit Logs', icon: ShieldAlert }
-        ];
-    }
+    return [
+      { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { id: 'incidents', label: 'Incidents', icon: AlertOctagon },
+      { id: 'projects', label: 'Projects', icon: Layers },
+      { id: 'analysis', label: 'Analysis', icon: Cpu },
+      { id: 'testing', label: 'Testing', icon: FileCode },
+      { id: 'qa', label: 'QA', icon: CheckSquare },
+      { id: 'kb', label: 'Knowledge Base', icon: BookOpen },
+      { id: 'analytics', label: 'Analytics', icon: Activity },
+      { id: 'audit', label: 'Audit Logs', icon: ShieldAlert }
+    ];
   };
 
   const navItems = getNavItems();

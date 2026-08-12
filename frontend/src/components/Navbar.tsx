@@ -30,9 +30,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRole, onRoleChange, curre
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          backgroundColor: '#DCFCE7',
+          color: '#16A34A',
+          padding: '4px 10px',
+          borderRadius: '9999px',
+          fontSize: '12px',
+          fontWeight: 600
+        }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#16A34A', display: 'inline-block' }}></span>
+          System Health 🟢
+        </div>
+
         <div className="role-switcher">
           <UserCheck size={16} color="var(--primary)" />
-          <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Active Role:</span>
+          <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Role:</span>
           <select value={currentRole} onChange={(e) => onRoleChange(e.target.value)}>
             <option value="CLIENT">Client</option>
             <option value="ADMIN">Admin / Triage</option>
